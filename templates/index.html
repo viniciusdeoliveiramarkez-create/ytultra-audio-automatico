@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ytultra - Baixador de Vídeos do YouTube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0f0f0f;
+      --bg-card: #181818;
+      --bg-row: #272213;
+      --bg-row-hover: #332c18;
+      --border-subtle: #2e2e2e;
+      --red-primary: #ff0000;
+      --red-hover: #d90000;
+      --orange-btn: #ff9900;
+      --orange-hover: #e68a00;
+      --gold-text: #ffcc00;
+      --text-main: #ffffff;
+      --text-muted: #a3a3a3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    header {
+      width: 100%;
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-dark);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 24px;
+      background-color: var(--red-primary);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon svg {
+      width: 12px;
+      height: 12px;
+      fill: #fff;
+      margin-left: 2px;
+    }
+
+    nav.nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav.nav-links a {
+      color: #d4d4d4;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.2s;
+    }
+
+    nav.nav-links a:hover {
+      color: #ffffff;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .lang-btn {
+      background: #171717;
+      border: 1px solid #2a2a2a;
+      color: #e5e5e5;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .login-link {
+      color: #e5e5e5;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .start-btn {
+      background-color: var(--red-primary);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .start-btn:hover {
+      background-color: var(--red-hover);
+    }
+
+    /* Hero Section */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 54px 20px 80px;
+      background: radial-gradient(circle at 50% 0%, rgba(255, 0, 0, 0.08) 0%, rgba(15, 15, 15, 1) 55%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 0, 0, 0.12);
+      border: 1px solid rgba(255, 0, 0, 0.28);
+      color: #ff4d4d;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background-color: var(--red-primary);
+      border-radius: 50%;
+    }
+
+    h1 {
+      font-size: 46px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 17px;
+      text-align: center;
+      max-width: 540px;
+      line-height: 1.55;
+      margin-bottom: 36px;
+    }
+
+    /* Input Box */
+    .search-box {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .input-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: #161616;
+      border: 1.5px solid #404040;
+      border-radius: 12px;
+      padding: 0 16px;
+      transition: border-color 0.2s;
+    }
+
+    .input-wrapper:focus-within {
+      border-color: #888;
+    }
+
+    .input-wrapper svg {
+      width: 18px;
+      height: 18px;
+      stroke: #888;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .input-wrapper input {
+      width: 100%;
+      height: 54px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .input-wrapper input::placeholder {
+      color: #737373;
+    }
+
+    .download-now-btn {
+      background-color: var(--red-primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0 28px;
+      height: 56px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .download-now-btn:hover {
+      background-color: var(--red-hover);
+    }
+
+    .download-now-btn:active {
+      transform: scale(0.98);
+    }
+
+    .download-now-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* Status / Loader */
+    .status-msg {
+      color: #a3a3a3;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.2);
+      border-top-color: var(--red-primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Results Card */
+    .result-card {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: none;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-header {
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .video-thumb {
+      width: 96px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      background-color: #262626;
+      flex-shrink: 0;
+    }
+
+    .video-meta h2 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f5f5f5;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .video-meta span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--border-subtle);
+      background-color: #161616;
+    }
+
+    .tab-btn {
+      padding: 14px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      color: #ffffff;
+      border-bottom-color: var(--red-primary);
+    }
+
+    /* Format Table */
+    .table-header {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      padding: 12px 24px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background-color: #1c1c1c;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .format-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .format-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1.2fr;
+      align-items: center;
+      padding: 14px 24px;
+      background-color: var(--bg-row);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background-color 0.15s;
+    }
+
+    .format-row:hover {
+      background-color: var(--bg-row-hover);
+    }
+
+    .quality-cell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-text);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .format-cell {
+      color: #e5e5e5;
+      font-size: 13px;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .size-cell {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .action-cell {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .dl-btn {
+      background-color: var(--orange-btn);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .dl-btn:hover {
+      background-color: var(--orange-hover);
+    }
+
+    /* White Footer Info Section */
+    .how-it-works {
+      background-color: #ffffff;
+      color: #111111;
+      padding: 64px 20px;
+      text-align: center;
+    }
+
+    .how-label {
+      color: var(--red-primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .how-it-works h3 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+
+    .steps-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .step-card {
+      background: #f8f8f8;
+      border: 1px solid #eaeaea;
+      border-radius: 14px;
+      padding: 24px;
+      text-align: left;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: var(--red-primary);
+      color: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .step-card h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 16px 20px; }
+      nav.nav-links { display: none; }
+      h1 { font-size: 32px; }
+      .search-box { flex-direction: column; }
+      .download-now-btn { width: 100%; }
+      .table-header, .format-row {
+        grid-template-columns: 1fr 0.8fr 0.9fr 1.1fr;
+        padding: 12px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+      </div>
+      ytultra
+    </a>
+
+    <nav class="nav-links">
+      <a href="#">Motor de Conteúdo IA ▾</a>
+      <a href="#">SEO e metadados ▾</a>
+      <a href="#">Downloads ▾</a>
+      <a href="#">Análises ▾</a>
+      <a href="#">Preços</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="lang-btn">🌐 Português ▾</button>
+      <a href="#" class="login-link">Entrar</a>
+      <a href="#" class="start-btn">Começar</a>
+    </div>
+  </header>
+
+  <!-- Main Dark Hero -->
+  <main>
+    <div class="badge">
+      <span class="badge-dot"></span>
+      Ferramenta gratuita
+    </div>
+
+    <h1>Baixador de Vídeos do YouTube</h1>
+    <p class="subtitle">
+      Baixe vídeos do YouTube em HD, 4K ou SD. Grátis, instantâneo e sem precisar instalar nada.
+    </p>
+
+    <form class="search-box" id="downloadForm">
+      <div class="input-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+        </svg>
+        <input
+          type="text"
+          id="videoUrl"
+          placeholder="Cole a URL do YouTube ou o ID do vídeo..."
+          required
+        />
+      </div>
+      <button type="submit" class="download-now-btn" id="submitBtn">Baixar agora</button>
+    </form>
+
+    <div class="status-msg" id="statusMsg">
+      <div class="spinner"></div>
+      <span id="statusText">Analisando vídeo e carregando formatos disponíveis...</span>
+    </div>
+
+    <!-- Results Card -->
+    <div class="result-card" id="resultCard">
+      <div class="video-header">
+        <img id="videoThumb" class="video-thumb" src="" alt="Thumbnail do vídeo" />
+        <div class="video-meta">
+          <h2 id="videoTitle">Título do Vídeo</h2>
+          <span id="videoDuration">Duração: --:--</span>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tabVideo" onclick="switchTab('video')">Video</button>
+        <button class="tab-btn" id="tabAudio" onclick="switchTab('audio')">Audio</button>
+      </div>
+
+      <div class="table-header">
+        <div>Qualidade</div>
+        <div>Formato</div>
+        <div>Tamanho</div>
+        <div style="text-align:right;">Ação</div>
+      </div>
+
+      <div class="format-list" id="formatList"></div>
+    </div>
+  </main>
+
+  <!-- White Section Below -->
+  <section class="how-it-works">
+    <div class="how-label">COMO FUNCIONA</div>
+    <h3>Baixe vídeos em 3 passos simples</h3>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h4>Copie o link</h4>
+        <p>Abra o YouTube, copie a URL do vídeo que deseja salvar e volte para esta página.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h4>Cole e clique em Baixar</h4>
+        <p>Insira o link no campo acima e clique em "Baixar agora" para listar as qualidades.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h4>Escolha a qualidade</h4>
+        <p>Selecione entre 4K, 2K, 1080p, 720p ou apenas o áudio e faça o download direto.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    let currentData = { video: [], audio: [], url: '' };
+    let activeTab = 'video';
+
+    const form = document.getElementById('downloadForm');
+    const urlInput = document.getElementById('videoUrl');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+    const statusText = document.getElementById('statusText');
+    const resultCard = document.getElementById('resultCard');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const url = urlInput.value.trim();
+      if (!url) return;
+
+      submitBtn.disabled = true;
+      resultCard.style.display = 'none';
+      statusMsg.style.display = 'flex';
+      statusText.textContent = 'Buscando informações reais do vídeo...';
+
+      try {
+        const res = await fetch('/api/info', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          throw new Error(data.error || 'Erro ao buscar vídeo.');
+        }
+
+        document.getElementById('videoThumb').src = data.thumbnail;
+        document.getElementById('videoTitle').textContent = data.title;
+        document.getElementById('videoDuration').textContent = 'Duração: ' + data.duration;
+
+        currentData = {
+          video: data.video_formats,
+          audio: data.audio_formats,
+          url: url
+        };
+
+        statusMsg.style.display = 'none';
+        resultCard.style.display = 'block';
+        switchTab('video');
+      } catch (err) {
+        statusText.textContent = 'Erro: ' + err.message;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabVideo').classList.toggle('active', tab === 'video');
+      document.getElementById('tabAudio').classList.toggle('active', tab === 'audio');
+      renderFormats();
+    }
+
+    function renderFormats() {
+      const list = document.getElementById('formatList');
+      list.innerHTML = '';
+
+      const items = currentData[activeTab] || [];
+      if (items.length === 0) {
+        list.innerHTML = '<div style="padding:20px;text-align:center;color:#999;">Nenhum formato encontrado.</div>';
+        return;
+      }
+
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'format-row';
+
+        const audioIcon = item.has_audio ? '🔊' : '🔇';
+        const downloadHref = `/api/download?url=${encodeURIComponent(currentData.url)}&format_id=${encodeURIComponent(item.format_id)}&ext=${encodeURIComponent(item.ext)}`;
+
+        row.innerHTML = `
+          <div class="quality-cell">
+            <span>${item.quality}</span>
+            <span title="${item.has_audio ? 'Com áudio' : 'Sem áudio'}">${audioIcon}</span>
+          </div>
+          <div class="format-cell">${item.ext}</div>
+          <div class="size-cell">${item.size}</div>
+          <div class="action-cell">
+            <a href="${downloadHref}" class="dl-btn">
+              <span>⬇</span> Baixar
+            </a>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+  </script>
+</body>
+</html>
