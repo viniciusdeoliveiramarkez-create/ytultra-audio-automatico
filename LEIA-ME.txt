@@ -1,0 +1,22 @@
+YT Ultra — versão com áudio automático
+
+O que mudou:
+- As opções de vídeo selecionam vídeo + áudio automaticamente.
+- O yt-dlp usa FFmpeg para juntar as faixas em um único MP4.
+- A aba Áudio continua baixando somente áudio.
+- O servidor inicia com debug=False.
+
+IMPORTANTE: para juntar vídeo e áudio separados, o FFmpeg precisa estar instalado no Windows e disponível no PATH.
+
+Como atualizar:
+1. Pare o servidor antigo no CMD pressionando Ctrl+C.
+2. Faça uma cópia de segurança da pasta antiga.
+3. Extraia este ZIP em uma pasta nova.
+4. Abra o CMD dentro da pasta extraída.
+5. Execute: python -m pip install -r requirements.txt
+6. Instale o FFmpeg, adicione a pasta que contém ffmpeg.exe ao PATH e reinicie o CMD.
+7. Teste: ffmpeg -version
+8. Execute: python app.py
+9. Abra http://127.0.0.1:5000 no Chrome.
+
+Use a ferramenta apenas para baixar conteúdo que você tem direito ou autorização para salvar.
